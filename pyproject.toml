@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "support-ticket-triage-llm"
+version = "0.1.0"
+description = "Typed support-ticket routing with abstention and a reproducible offline evaluation."
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = ["httpx>=0.28,<1", "pydantic>=2.12,<3"]
+
+[project.scripts]
+ticket-triage = "ticket_triage.cli:main"
+
+[dependency-groups]
+dev = ["bandit>=1.9,<2", "pytest>=8,<10", "ruff>=0.14,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ticket_triage"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]

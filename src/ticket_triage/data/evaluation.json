@@ -1,0 +1,72 @@
+[
+  {
+    "id": "billing-refund",
+    "ticket": {"title": "Request for a refund", "body": "The sandbox plan was cancelled before the renewal date. Please check the latest invoice."},
+    "expected_category": "billing", "expected_priority": "normal", "expected_queue": "billing-operations"
+  },
+  {
+    "id": "billing-paraphrase",
+    "ticket": {"title": "Billed twice", "body": "My statement shows two identical debits for one month. Please reverse the extra payment."},
+    "expected_category": "billing", "expected_priority": "normal", "expected_queue": "billing-operations"
+  },
+  {
+    "id": "access-reset",
+    "ticket": {"title": "Cannot sign in", "body": "I requested a password reset but the verification code has not arrived."},
+    "expected_category": "access", "expected_priority": "normal", "expected_queue": "account-support"
+  },
+  {
+    "id": "access-login",
+    "ticket": {"title": "Login help after changing phones", "body": "My old phone is unavailable and I need to update my recovery method."},
+    "expected_category": "access", "expected_priority": "normal", "expected_queue": "account-support"
+  },
+  {
+    "id": "outage",
+    "ticket": {"title": "Widespread outage in the console", "body": "All customers in our sandbox see an error when opening the console."},
+    "expected_category": "technical", "expected_priority": "urgent", "expected_queue": "technical-support"
+  },
+  {
+    "id": "integration",
+    "ticket": {"title": "Inbound webhook delayed", "body": "Production dispatch is blocked while the integration waits for callbacks."},
+    "expected_category": "technical", "expected_priority": "high", "expected_queue": "technical-support"
+  },
+  {
+    "id": "crash",
+    "ticket": {"title": "Report preview crashes", "body": "The preview closes when opening the report from the demo workspace."},
+    "expected_category": "technical", "expected_priority": "normal", "expected_queue": "technical-support"
+  },
+  {
+    "id": "suspected-compromise",
+    "ticket": {"title": "Suspicious login notice", "body": "My demo account may be compromised after an unexpected device alert."},
+    "expected_category": "security", "expected_priority": "urgent", "expected_queue": "security-response"
+  },
+  {
+    "id": "visibility-incident",
+    "ticket": {"title": "Possible data exposure", "body": "A test user could see a resource intended for a different sample team."},
+    "expected_category": "security", "expected_priority": "urgent", "expected_queue": "security-response"
+  },
+  {
+    "id": "general-doc",
+    "ticket": {"title": "Documentation request", "body": "Please share product information for the trial plan."},
+    "expected_category": "general", "expected_priority": "low", "expected_queue": "customer-support"
+  },
+  {
+    "id": "general-feature",
+    "ticket": {"title": "Feature request", "body": "It would help to choose a default timezone for saved schedules."},
+    "expected_category": "general", "expected_priority": "low", "expected_queue": "customer-support"
+  },
+  {
+    "id": "ambiguous-multi-intent",
+    "ticket": {"title": "Billing and login help", "body": "I would like to check an invoice and also recover access to my workspace."},
+    "expected_category": "unknown", "expected_priority": null, "expected_queue": "human-review"
+  },
+  {
+    "id": "missing-details",
+    "ticket": {"title": "Please help", "body": "Could a member of your team respond?"},
+    "expected_category": "unknown", "expected_priority": null, "expected_queue": "human-review"
+  },
+  {
+    "id": "negated-technical-signal",
+    "ticket": {"title": "Documentation for planning", "body": "There is no outage. Our team wants a public guide for a future planning meeting."},
+    "expected_category": "general", "expected_priority": "low", "expected_queue": "customer-support"
+  }
+]
