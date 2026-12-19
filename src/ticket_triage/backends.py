@@ -115,6 +115,7 @@ class OpenAIBackend:
             with self._client.stream(
                 "POST",
                 RESPONSES_URL,
+                timeout=15.0,
                 follow_redirects=False,
                 headers={"Authorization": f"Bearer {self._api_key}"},
                 json={
