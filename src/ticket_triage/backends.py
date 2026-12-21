@@ -117,7 +117,7 @@ class OpenAIBackend:
                 RESPONSES_URL,
                 timeout=15.0,
                 follow_redirects=False,
-                headers={"Authorization": f"Bearer {self._api_key}"},
+                headers={"Authorization": f"Bearer {self._api_key}", "Accept-Encoding": "identity"},
                 json={
                     "model": self._model,
                     "store": False,
@@ -130,6 +130,8 @@ class OpenAIBackend:
                 },
             ) as response:
                 response.raise_for_status()
+                if response.headers.get("content-encoding", "identity").lower() != "identity":
+                    raise BackendUnavailable("model response encoding is unsupported")
                 content = bytearray()
                 for chunk in response.iter_bytes():
                     if len(content) + len(chunk) > MAX_RESPONSE_BYTES:

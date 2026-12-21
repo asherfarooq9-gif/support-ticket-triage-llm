@@ -62,6 +62,7 @@ def test_security_category_sets_urgent_priority_and_fixed_queue() -> None:
     [
         {"category": "staging"},
         {"summary": " "},
+        {"summary": "Bad \ud800"},
         {"summary": "x" * 301},
         {"confidence": float("nan")},
         {"confidence": "0.99"},
@@ -109,3 +110,8 @@ def test_threshold_bounds(value: float) -> None:
 def test_ticket_validation(fields: dict[str, object]) -> None:
     with pytest.raises(ValidationError):
         Ticket.model_validate(fields)
+
+
+def test_invalid_unicode_ticket_is_rejected() -> None:
+    with pytest.raises(ValidationError):
+        Ticket(title="Bad \ud800", body="Help")

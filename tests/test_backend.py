@@ -24,6 +24,7 @@ def test_live_adapter_uses_structured_responses_with_policy(monkeypatch) -> None
         assert request.method == "POST"
         assert str(request.url) == "https://api.openai.com/v1/responses"
         assert "Authorization" in request.headers
+        assert request.headers["Accept-Encoding"] == "identity"
         assert payload["store"] is False
         assert payload["text"]["format"]["strict"] is True
         assert "tools" not in payload
@@ -72,5 +73,14 @@ def test_failures_become_review(response: httpx.Response) -> None:
         return response
 
     with httpx.Client(transport=httpx.MockTransport(handle), follow_redirects=True) as client:
+        result = Triage(OpenAIBackend(client, api_key="fake", model="test-model")).assess(TICKET)
+    assert result == Review(reason="provider_failure")
+
+
+def test_compressed_upstream_response_is_quarantined() -> None:
+    def handle(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, headers={"Content-Encoding": "gzip"}, content=b"not read")
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
         result = Triage(OpenAIBackend(client, api_key="fake", model="test-model")).assess(TICKET)
     assert result == Review(reason="provider_failure")

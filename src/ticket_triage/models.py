@@ -3,7 +3,7 @@
 from enum import StrEnum
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 Title = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 Body = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=5000)]
@@ -41,6 +41,15 @@ class Ticket(BaseModel):
     title: Title
     body: Body
 
+    @field_validator("title", "body")
+    @classmethod
+    def valid_unicode(cls, value: str) -> str:
+        try:
+            value.encode("utf-8")
+        except UnicodeEncodeError:
+            raise ValueError("text must contain valid Unicode") from None
+        return value
+
 
 class Assessment(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, revalidate_instances="always")
@@ -49,6 +58,15 @@ class Assessment(BaseModel):
     priority: Priority
     summary: Summary
     confidence: float = Field(strict=True, ge=0, le=1, allow_inf_nan=False)
+
+    @field_validator("summary")
+    @classmethod
+    def valid_summary_unicode(cls, value: str) -> str:
+        try:
+            value.encode("utf-8")
+        except UnicodeEncodeError:
+            raise ValueError("summary must contain valid Unicode") from None
+        return value
 
 
 class Routed(BaseModel):
